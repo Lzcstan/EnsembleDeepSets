@@ -134,6 +134,12 @@ EPOCH = 60                 # Training epochs for the DeepSets component
 
 Contributions are welcome! Please ensure you update `requirements.txt` if adding new dependencies and run `dist_train_cache.py --skip_training` to verify data loading integrity before submitting PRs.
 
+## Citation
+
+To cite **IDEAL-Age** in publications please use:
+
+> Xu, Y., Luo, Z., He, K. *et al.* IDEAL-Age: an interpretable deep learning framework for single-cell resolution profiling of immunological aging. *Genome Biol* **27**, 236 (2026). https://doi.org/10.1186/s13059-026-04188-7
+
 ## 📜 License
 
 [MIT License](https://github.com/Lzcstan/IDEAL-Age/blob/main/LICENSE)
