@@ -134,7 +134,7 @@ EPOCH = 60                 # Training epochs for the DeepSets component
 
 Contributions are welcome! Please ensure you update `requirements.txt` if adding new dependencies and run `dist_train_cache.py --skip_training` to verify data loading integrity before submitting PRs.
 
-## Citation
+## 📖 Citation
 
 To cite **IDEAL-Age** in publications please use:
 
