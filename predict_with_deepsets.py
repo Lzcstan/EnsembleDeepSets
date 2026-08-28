@@ -57,7 +57,9 @@ class PredictConfig:
     OUTPUT_DIR = "./ensemble_predictions"
     
     TEST_METADATA_FILE = "test_metadata_sub.csv"
-    MARKER_FILE = "marker_genes.csv"
+    # Single-column gene list, no header (shipped in repo root as genes_5012.csv;
+    # copy it into DATA_DIR or adjust this path)
+    MARKER_FILE = "genes_5012.csv"
     
     # 🔥 新增：细胞选择文件（可选）
     # CELL_SELECTION_FILE = None  # 如果为None，则随机采样；否则按文件读取
@@ -795,7 +797,7 @@ def main():
         gene_names = None
         if config.USE_MARKER:
             os.chdir(config.DATA_DIR)
-            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0)
+            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0, header=None)
             gene_names = df_marker.index.tolist()
             print(f"   ✅ Loaded {len(gene_names)} marker genes", flush=True)
             os.chdir(original_dir)

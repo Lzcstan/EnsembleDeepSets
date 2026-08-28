@@ -321,7 +321,7 @@ def prepare_data_cached(use_marker=True):
         # 读取donor metadata
         donor_info = pd.read_excel("donor_metadata.xlsx", index_col=0)
         if use_marker:
-            df_marker = pd.read_csv("marker_genes.csv", index_col=0)
+            df_marker = pd.read_csv("genes_5012.csv", index_col=0, header=None)  # single-column gene list shipped in repo root
         donor_files_dir = "donor_files"
         
         print(f"Donor info: {donor_info.shape}", flush=True)

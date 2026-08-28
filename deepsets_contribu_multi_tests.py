@@ -231,11 +231,13 @@ def load_donor_metadata(data_dir: str) -> pd.DataFrame:
     return donor_info
 
 def load_marker_genes(data_dir: str) -> Optional[pd.DataFrame]:
-    """加载marker基因"""
-    marker_path = os.path.join(data_dir, "marker_genes.csv")
+    """加载marker基因（优先仓库自带的 genes_5012.csv，单列无表头；兼容旧的 marker_genes.csv）"""
+    marker_path = os.path.join(data_dir, "genes_5012.csv")
+    if not os.path.exists(marker_path):
+        marker_path = os.path.join(data_dir, "marker_genes.csv")
     if os.path.exists(marker_path):
         print("🧬 Loading marker genes...", flush=True)
-        df_marker = pd.read_csv(marker_path, index_col=0)
+        df_marker = pd.read_csv(marker_path, index_col=0, header=None)
         print(f"   Loaded {len(df_marker)} marker genes", flush=True)
         return df_marker
     return None

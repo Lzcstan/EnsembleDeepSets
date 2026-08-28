@@ -322,7 +322,7 @@ def prepare_data_cached(use_gene_list=True):
         # donor_info = pd.read_excel("donor_metadata.xlsx", index_col=0)
         donor_info = pd.read_csv("donor_metadata_no_siage_children.csv", index_col=0)
         if use_gene_list:
-            df_gene_list = pd.read_csv("valid_gene_list.csv", index_col=0, header=None)
+            df_gene_list = pd.read_csv("genes_5012.csv", index_col=0, header=None)  # 5012-gene input list shipped in repo root
         donor_files_dir = "donor_files_all_gene"
         
         print(f"Donor info: {donor_info.shape}", flush=True)

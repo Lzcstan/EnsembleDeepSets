@@ -42,12 +42,25 @@ The project expects a specific directory structure. By default, scripts look for
 ```text
 ./data/                      # Change DATA_DIR in scripts to point here
 ├── donor_metadata.xlsx      # Columns: donor_id, age, dataset, is_train
-├── marker_genes.csv         # (Optional) List of genes to filter
+├── genes_5012.csv           # Gene filter list (see below)
 └── donor_files/             # Directory containing per-donor .h5ad files
     ├── donor_ID1.h5ad
     ├── donor_ID2.h5ad
     └── ...
 ```
+
+### Input Gene List (`genes_5012.csv`)
+
+This repository ships the **fixed 5012-gene input panel** used to train the released checkpoints. It is a plain single-column CSV with **no header**, one gene symbol per line:
+
+```text
+FGR
+FUCA2
+GCLC
+...
+```
+
+All training and inference scripts read this file by default (from `DATA_DIR`) when gene filtering is enabled (`USE_MARKER = True` / `use_gene_list=True`). If you use the pretrained checkpoints below, **do not modify or reorder this file** — the input gene set must match the checkpoint exactly.
 
 ## 📦 Pretrained Checkpoints
 
@@ -111,6 +124,7 @@ python predict_with_deepsets.py
 | **`ag_integrat_gene_mae_sweep.py`** | **Main Script**. The primary entry point for training the full ensemble. Handles data loading strategies and result visualization. |
 | **`predict_with_deepsets.py`** | **Inference**. Standalone script for loading trained models and running prediction/interpretation on test sets without retraining. |
 | **`deepsets_contribu_multi_tests.py`** | **Analysis**. Specialized script for validating model weights and debugging contribution scores (Integrated Gradients). |
+| **`genes_5012.csv`** | **Input gene panel**. The fixed 5012-gene list (single column, no header) used by all released checkpoints; scripts read it when gene filtering is enabled. |
 
 ## 🧠 Interpretability
 

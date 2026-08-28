@@ -60,7 +60,7 @@ class Config:
     
     TRAIN_METADATA_FILE = "donor_metadata.xlsx"
     TEST_METADATA_FILE = "test_metadata.csv"
-    MARKER_FILE = "marker_genes.csv"
+    MARKER_FILE = "genes_5012.csv"  # single-column gene list, no header (shipped in repo root)
     
     AUTOGLUON_MODEL_PATH = "./AutogluonModels/deepsets_integration"
     
@@ -342,7 +342,7 @@ def prepare_data_cached(use_marker=True):
     try:
         donor_info = pd.read_excel(config.TRAIN_METADATA_FILE, index_col=0)
         if use_marker:
-            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0)
+            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0, header=None)
         donor_files_dir = config.DONOR_FILES_DIR
         
         print(f"Donor info: {donor_info.shape}", flush=True)
@@ -1054,7 +1054,7 @@ def main():
         gene_names = None
         if config.USE_MARKER:
             os.chdir(config.DATA_DIR)
-            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0)
+            df_marker = pd.read_csv(config.MARKER_FILE, index_col=0, header=None)
             gene_names = df_marker.index.tolist()
             os.chdir(original_dir)
         
